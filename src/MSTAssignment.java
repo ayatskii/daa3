@@ -2,16 +2,9 @@ import java.io.*;
 import java.util.*;
 import com.google.gson.*;
 
-/**
- * Main class for MST Assignment with support for multiple graphs
- * Processes multiple graphs from JSON input and generates unified output
- */
+
 public class MSTAssignment {
 
-    /**
-     * Load multiple graphs from JSON file
-     * Format: {"graphs": [{"id": 1, "nodes": [...], "edges": [...]}, ...]}
-     */
     public static List<Graph> loadGraphsFromJson(String filename) throws IOException {
         List<Graph> graphs = new ArrayList<>();
         Gson gson = new Gson();
@@ -41,10 +34,6 @@ public class MSTAssignment {
         return graphs;
     }
 
-    /**
-     * Save results to JSON file in the unified format
-     * Format: {"results": [{"graph_id": ..., "input_stats": {...}, "prim": {...}, "kruskal": {...}}, ...]}
-     */
     public static void saveResultsToJson(List<GraphResult> results, String filename) throws IOException {
         JsonObject rootObject = new JsonObject();
         JsonArray resultsArray = new JsonArray();
@@ -59,7 +48,6 @@ public class MSTAssignment {
             inputStats.addProperty("edges", result.numEdges);
             resultObj.add("input_stats", inputStats);
 
-            // Add Prim's algorithm results
             JsonObject primObj = new JsonObject();
             JsonArray primEdges = new JsonArray();
             for (Edge edge : result.primResult.edges) {
